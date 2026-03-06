@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shamrock Cakes — Special Menu — March 2, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 210mm;
+      min-height: 297mm;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      color: #1A1A1A;
+      background: #FFFFFF;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 25mm;
+      position: relative;
+      border: 3px solid #145637;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, #FFFFFF 0%, #fafaf8 100%);
+    }
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px; right: 8px; bottom: 8px;
+      border: 1px solid #C79C2F;
+      pointer-events: none;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .logo {
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #145637;
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 32px 0 0;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(20, 86, 55, 0.3);
+      font-size: 16px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .item-name { font-family: 'Lora', Georgia, serif; }
+    .item-price {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      color: #C79C2F;
+      margin-left: 16px;
+    }
+    .footer {
+      position: absolute;
+      bottom: 25mm;
+      left: 25mm;
+      right: 25mm;
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+    }
+    @media print {
+      html, body { margin: 0; padding: 0; }
+      .page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <img class="logo" src="../assets/shamrock-cakes-logo-horizontal.jpg" alt="Shamrock Cakes">
+      <h1 class="title">Special Menu — March 2, 2026</h1>
+      <p class="subtitle">Chocolate cake special for tomorrow</p>
+    </header>
+    <ul class="menu-list">
+    <li class="menu-item">
+      <span class="item-name">Chocolate Cake (serves 6)</span>
+      <span class="item-price">$25</span>
+    </li>
+    <li class="menu-item">
+      <span class="item-name">Bailey's Cake</span>
+      <span class="item-price">$15</span>
+    </li>
+    <li class="menu-item">
+      <span class="item-name">Vanilla Cupcake</span>
+      <span class="item-price">$5</span>
+    </li>
+    <li class="menu-item">
+      <span class="item-name">Chocolate Cupcake</span>
+      <span class="item-price">$5</span>
+    </li>
+    <li class="menu-item">
+      <span class="item-name">Mint Chocolate Cupcake</span>
+      <span class="item-price">$5</span>
+    </li>
+    <li class="menu-item">
+      <span class="item-name">Coffee</span>
+      <span class="item-price">$4</span>
+    </li>
+    </ul>
+    <footer class="footer">
+      Shamrock Cakes — Thank you for your order
+    </footer>
+  </div>
+</body>
+</html>

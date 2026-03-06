@@ -1,0 +1,12 @@
+{
+  "title": "Easter Dinner",
+  "subtitle": "Sunday, April 12, 2026 — Seating at 6pm",
+  "items": [
+    { "name": "Roast Lamb", "price": null },
+    { "name": "Your choice of dessert", "price": "—" },
+    { "name": "Slice of any cake or cupcake", "price": null },
+    { "name": "Coffee included", "price": null }
+  ],
+  "fixedPrice": 37,
+  "reservationNote": "Reservations encouraged — Call 555-555-5555 to reserve your table"
+}

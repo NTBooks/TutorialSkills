@@ -1,0 +1,25 @@
+{
+  "name": "Brand Images",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate-image": "node .cursor/skills/generate-images/scripts/generate-image.js",
+    "edit-image": "node .cursor/skills/generate-images/scripts/edit-image.js",
+    "replace-logo": "node .cursor/skills/logo-replacement/scripts/replace-logo.js",
+    "remove-background": "node .cursor/skills/background-removal/scripts/remove-background.js",
+    "crop-image": "node .cursor/skills/crop-image/scripts/crop-image.js",
+    "create-menu": "node .cursor/skills/create-menu/scripts/create-menu.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.1",
+  "dependencies": {
+    "@google/genai": "^1.43.0",
+    "dotenv": "^17.3.1",
+    "sharp": "^0.34.5"
+  }
+}

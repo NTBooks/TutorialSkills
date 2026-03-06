@@ -1,0 +1,12 @@
+{
+  "title": "Special Menu — March 2, 2026",
+  "subtitle": "Chocolate cake special for tomorrow",
+  "items": [
+    { "name": "Chocolate Cake (serves 6)", "price": 25 },
+    { "name": "Bailey's Cake", "price": 15 },
+    { "name": "Vanilla Cupcake", "price": 5 },
+    { "name": "Chocolate Cupcake", "price": 5 },
+    { "name": "Mint Chocolate Cupcake", "price": 5 },
+    { "name": "Coffee", "price": 4 }
+  ]
+}

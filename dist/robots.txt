@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace https://shamrockcakes.com with your actual domain before deploying
+Sitemap: https://shamrockcakes.com/sitemap.xml
