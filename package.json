@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dsoul-publish": "dsoul_publish.bat",
     "generate-image": "node .cursor/skills/generate-images/scripts/generate-image.js",
     "edit-image": "node .cursor/skills/generate-images/scripts/edit-image.js",
     "replace-logo": "node .cursor/skills/logo-replacement/scripts/replace-logo.js",

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Create a professional Brand Style Guide image for designers.
- * Uses sharp to composite actual logo assets, color specs, and typography.
+ * Uses sharp to composite logo assets, color specs, and typography.
+ * Reads from assets/brand.json if present.
  *
- * Usage: node .cursor/skills/brand-style-guide/scripts/create-style-guide.js [output]
+ * Usage: node create-style-guide.js [output]
  */
 
 import sharp from "sharp";
@@ -17,6 +18,23 @@ const WIDTH = 1400;
 const HEIGHT = 2000;
 const PADDING = 60;
 const SECTION_GAP = 50;
+
+function loadBrandConfig() {
+  const configPath = path.join(ASSETS, "brand.json");
+  if (!fs.existsSync(configPath)) {
+    return null;
+  }
+  try {
+    return JSON.parse(fs.readFileSync(configPath, "utf-8"));
+  } catch {
+    return null;
+  }
+}
+
+function hexToRgb(hex) {
+  const m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+  return m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : "20, 86, 55";
+}
 
 function createSectionSvg(title, width = 600) {
   const escaped = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -34,14 +52,6 @@ function createTextSvg(text, fontSize = 14, color = "#1A1A1A", width = 1200) {
       <text x="0" y="28" font-family="Georgia, serif" font-size="${fontSize}" fill="${color}">${escaped}</text>
     </svg>
   `);
-}
-
-async function createColorSwatch(r, g, b, size = 80) {
-  return sharp({
-    create: { width: size, height: size, channels: 3, background: { r, g, b } },
-  })
-    .png()
-    .toBuffer();
 }
 
 async function createColorSwatchWithLabel(name, hex, rgb, size = 80) {
@@ -64,28 +74,41 @@ async function createColorSwatchWithLabel(name, hex, rgb, size = 80) {
 }
 
 async function main() {
-  const output = process.argv[2] ?? path.join(ASSETS, "shamrock-cakes-style-guide.png");
+  const brand = loadBrandConfig();
+  const businessName = brand?.businessName ?? "Brand";
+  const primaryColor = brand?.primaryColor ?? "#145637";
+  const accentColor = brand?.accentColor ?? "#C79C2F";
+  const tagline = brand?.tagline ?? "For designers creating marketing materials";
+  const headingFont = brand?.headingFont ?? "Playfair Display";
+  const bodyFont = brand?.bodyFont ?? "Lora";
 
-  const primaryPath = path.join(ASSETS, "shamrock-cakes-logo-1080x1080.jpg");
-  const horizontalPath = path.join(ASSETS, "shamrock-cakes-logo-horizontal.jpg");
-  const singleColorPath = path.join(ASSETS, "shamrock-cakes-logo-single-color.jpg");
+  const output = process.argv[2] ?? path.join(ASSETS, "brand-style-guide.png");
 
-  if (!fs.existsSync(primaryPath) || !fs.existsSync(horizontalPath) || !fs.existsSync(singleColorPath)) {
-    console.error("Error: Logo files not found in assets/");
+  const primaryPath = path.join(ROOT, brand?.logoPrimary ?? "assets/logo-1080x1080.jpg");
+  const horizontalPath = path.join(ROOT, brand?.logoHorizontal ?? "assets/logo-horizontal.jpg");
+  const singleColorPath = path.join(ROOT, brand?.logoSingleColor ?? "assets/logo-single-color.jpg");
+  const hasSingleColor = fs.existsSync(singleColorPath);
+
+  if (!fs.existsSync(primaryPath) || !fs.existsSync(horizontalPath)) {
+    console.error("Error: Logo files not found. Add logo-1080x1080.jpg and logo-horizontal.jpg to assets/");
     process.exit(1);
   }
 
   const primaryLogo = await sharp(primaryPath).resize(220, 220).toBuffer();
   const horizontalLogo = await sharp(horizontalPath).resize(400, 120).toBuffer();
-  const singleColorLogo = await sharp(singleColorPath).resize(220, 220).toBuffer();
+  const singleColorLogo = hasSingleColor
+    ? await sharp(singleColorPath).resize(220, 220).toBuffer()
+    : primaryLogo;
 
-  const emeraldData = await createColorSwatchWithLabel("Emerald", "#145637", "20, 86, 55");
-  const goldData = await createColorSwatchWithLabel("Gold", "#C79C2F", "199, 156, 47");
+  const primaryRgb = hexToRgb(primaryColor);
+  const accentRgb = hexToRgb(accentColor);
+  const primaryData = await createColorSwatchWithLabel("Primary", primaryColor, primaryRgb);
+  const accentData = await createColorSwatchWithLabel("Accent", accentColor, accentRgb);
 
   const composites = [];
   let y = PADDING;
 
-  const titleSvg = createTextSvg("Shamrock Cakes — Brand Style Guide", 28, "#145637", 800);
+  const titleSvg = createTextSvg(`${businessName} — Brand Style Guide`, 28, primaryColor, 800);
   composites.push({
     input: await sharp(titleSvg).png().toBuffer(),
     left: PADDING,
@@ -93,7 +116,7 @@ async function main() {
   });
   y += 70;
 
-  const subtitleSvg = createTextSvg("For designers creating marketing materials", 14, "#666", 600);
+  const subtitleSvg = createTextSvg(tagline, 14, "#666", 600);
   composites.push({
     input: await sharp(subtitleSvg).png().toBuffer(),
     left: PADDING,
@@ -131,15 +154,15 @@ async function main() {
   });
   y += 70;
 
-  composites.push({ input: emeraldData.swatch, left: PADDING, top: y });
+  composites.push({ input: primaryData.swatch, left: PADDING, top: y });
   composites.push({
-    input: await sharp(emeraldData.label).png().toBuffer(),
+    input: await sharp(primaryData.label).png().toBuffer(),
     left: PADDING + 100,
     top: y + 15,
   });
-  composites.push({ input: goldData.swatch, left: PADDING + 350, top: y });
+  composites.push({ input: accentData.swatch, left: PADDING + 350, top: y });
   composites.push({
-    input: await sharp(goldData.label).png().toBuffer(),
+    input: await sharp(accentData.label).png().toBuffer(),
     left: PADDING + 450,
     top: y + 15,
   });
@@ -154,10 +177,10 @@ async function main() {
   });
   y += 70;
 
-  const playfairLabelSvg = createTextSvg("Playfair Display — Headlines, wordmark", 12, "#666", 500);
-  const playfairSampleSvg = createTextSvg("Shamrock Cakes", 32, "#145637", 400);
-  const loraLabelSvg = createTextSvg("Lora — Body copy, descriptions", 12, "#666", 500);
-  const loraSampleSvg = createTextSvg("Fresh-baked cakes for every occasion.", 18, "#1A1A1A", 600);
+  const playfairLabelSvg = createTextSvg(`${headingFont} — Headlines, wordmark`, 12, "#666", 500);
+  const playfairSampleSvg = createTextSvg(businessName, 32, primaryColor, 400);
+  const loraLabelSvg = createTextSvg(`${bodyFont} — Body copy, descriptions`, 12, "#666", 500);
+  const loraSampleSvg = createTextSvg(tagline, 18, "#1A1A1A", 600);
 
   composites.push({ input: await sharp(playfairLabelSvg).png().toBuffer(), left: PADDING, top: y });
   y += 35;

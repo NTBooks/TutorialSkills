@@ -1,13 +1,18 @@
 ---
 name: create-menu
-description: Creates branded HTML menu documents for Shamrock Cakes. Use when the user wants a daily menu, price list, or printable menu with Shamrock Cakes branding, logo, and styled border.
+description: Creates branded HTML menu documents. Use when the user wants a daily menu, price list, or printable menu with branding, logo, and styled border. Apply branding from brand-guidelines.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: website
 ---
 
-# Create Shamrock Cakes Menu
+# Create Branded Menu
 
 ## Overview
 
-Generates an A4-sized HTML document with Shamrock Cakes branding: logo, emerald and gold color palette, decorative border, and menu items. Output is print-ready.
+Generates an A4-sized HTML document with branding: logo, color palette, decorative border, and menu items. Output is print-ready. Uses [brand-guidelines](../brand-guidelines/SKILL.md) for colors and assets.
 
 ## When to Use
 
@@ -25,9 +30,7 @@ node .cursor/skills/create-menu/scripts/create-menu.js [output-path]
 ```
 
 **Default menu** (today's menu):
-- Bailey's Cake — $15
-- Vanilla, Chocolate or Mint Chocolate cupcakes — $5 each
-- Coffee — $4
+- Sample items; customize via `--menu` or add `assets/brand.json` with default items
 
 **Custom menu** (pass JSON file):
 ```bash
@@ -37,22 +40,21 @@ node .cursor/skills/create-menu/scripts/create-menu.js --menu menu.json output.h
 Menu JSON format:
 ```json
 {
+  "title": "Today's Menu",
+  "subtitle": "Optional tagline",
   "items": [
-    { "name": "Bailey's Cake", "price": 15 },
-    { "name": "Vanilla Cupcake", "price": 5 },
-    { "name": "Chocolate Cupcake", "price": 5 },
-    { "name": "Mint Chocolate Cupcake", "price": 5 },
-    { "name": "Coffee", "price": 4 }
+    { "name": "Item Name", "price": 15 },
+    { "name": "Another Item", "price": 5 }
   ]
 }
 ```
 
-## Branding Applied
+## Branding
 
-- **Colors**: Emerald (#145637), Gold (#C79C2F), White
+Reads from `assets/brand.json` if present. Otherwise uses defaults:
+- **Colors**: Primary (#145637), Accent (#C79C2F), White
 - **Typography**: Playfair Display (headings), Lora (body)
-- **Logo**: Horizontal lockup from `assets/shamrock-cakes-logo-horizontal.jpg`
-- **Layout**: A4 (210mm × 297mm), decorative border
+- **Logo**: `assets/logo-horizontal.jpg`
 
 ## Output
 
@@ -62,8 +64,9 @@ Menu JSON format:
 ## Requirements
 
 - Node.js 20+
-- Logo assets in `assets/` (shamrock-cakes-logo-horizontal.jpg)
+- Logo in `assets/logo-horizontal.jpg` (or path in brand.json)
 
 ## Cross-Reference
 
+- Brand config: [brand-guidelines](../brand-guidelines/SKILL.md)
 - After creating a menu, use [update-website](../update-website/SKILL.md) to copy it to `dist/` and update the site

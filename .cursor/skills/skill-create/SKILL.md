@@ -1,6 +1,8 @@
 ---
 name: skill-create
 description: Creates new Cursor skills following the Anthropic SKILL.md specification. Use when creating, writing, or authoring a new skill, or when organizing skills with scripts in subfolders.
+metadata:
+  tags: skill-authoring
 ---
 
 # Create Skills (Anthropic Specification)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Replace AI-generated/restyled logo in an image with the official Shamrock Cakes horizontal logo.
+ * Replace AI-generated/restyled logo in an image with the official brand logo.
  * 1. Backs up original to backup/
  * 2. Identifies logo region via AI vision
  * 3. Erases the region via AI edit
@@ -24,7 +24,7 @@ const ROOT = process.env.PROJECT_ROOT || process.env.WORKSPACE_ROOT || process.c
 const ASSETS = path.join(ROOT, "assets");
 const BACKUP_DIR = path.join(ROOT, "backup");
 const TEMP_DIR = path.join(os.tmpdir(), "cursor-skills", "logo-replacement");
-const DEFAULT_LOGO = path.join(ASSETS, "shamrock-cakes-logo-horizontal.jpg");
+const DEFAULT_LOGO = path.join(ASSETS, "logo-horizontal.jpg");
 
 function findSiblingSkillScript(skillName, scriptName) {
   const scriptPath = path.join(__dirname, "..", "..", skillName, "scripts", scriptName);
@@ -93,7 +93,7 @@ async function detectLogoRegion(imagePath) {
         parts: [
           { inlineData: { mimeType, data: base64 } },
           {
-            text: `This image has a brand logo or "Shamrock Cakes" text in the top-left area. The image dimensions are ${width}x${height} pixels.
+            text: `This image has a brand logo in the top-left area. The image dimensions are ${width}x${height} pixels.
 
 Identify the rectangular bounding box that contains the logo/brand text. Return ONLY valid JSON with no other text:
 {"left": N, "top": N, "width": N, "height": N}
@@ -135,7 +135,7 @@ async function eraseLogoRegion(imagePath, bbox) {
         parts: [
           { inlineData: { mimeType, data: base64 } },
           {
-            text: `Remove the brand logo and "Shamrock Cakes" text from the top-left area of this image. Erase only that logo region and blend it naturally with the surrounding background (watercolor, gradient, or whatever the background is). Do not change any other part of the image. Output the edited image only.`,
+            text: `Remove the brand logo from the top-left area of this image. Erase only that logo region and blend it naturally with the surrounding background (watercolor, gradient, or whatever the background is). Do not change any other part of the image. Output the edited image only.`,
           },
         ],
       },

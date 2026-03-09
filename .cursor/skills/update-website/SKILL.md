@@ -1,13 +1,18 @@
 ---
 name: update-website
-description: Updates the Shamrock Cakes website in dist/ when adding menus, content, or assets. Use when adding a new menu, updating the site, or keeping the website in sync with new content.
+description: Updates the website in dist/ when adding menus, content, or assets. Use when adding a new menu, updating the site, or keeping the website in sync with new content.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: website
 ---
 
-# Update Shamrock Cakes Website
+# Update Website
 
 ## Overview
 
-The deployable site lives in `dist/`. When you add menus, change content, or update assets, follow this checklist so the site stays current. Use with [create-menu](../create-menu/SKILL.md) for new menus and [brand-style-guide](../brand-style-guide/SKILL.md) for branding.
+The deployable site lives in `dist/`. When you add menus, change content, or update assets, follow this checklist so the site stays current. Use with [create-menu](../create-menu/SKILL.md) for new menus and [brand-guidelines](../brand-guidelines/SKILL.md) for branding.
 
 ## When to Use
 
@@ -67,7 +72,7 @@ Copy this checklist and work through it each time you update the site:
 
 ### Changing the Domain
 
-- [ ] **sitemap.xml** — Replace `https://shamrockcakes.com` with the new domain in every `<loc>` URL
+- [ ] **sitemap.xml** — Replace the domain in every `<loc>` URL
 - [ ] **robots.txt** — Update the `Sitemap:` URL with the new domain
 
 ### Pre-Deploy Verification
@@ -94,5 +99,5 @@ Copy this checklist and work through it each time you update the site:
 ## Cross-Reference
 
 - Create new menus: [create-menu](../create-menu/SKILL.md)
-- Branding rules: [brand-style-guide](../brand-style-guide/SKILL.md)
+- Branding rules: [brand-guidelines](../brand-guidelines/SKILL.md)
 - Initial site setup: [restaurant-website](../restaurant-website/SKILL.md)

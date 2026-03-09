@@ -1,34 +1,39 @@
 ---
 name: restaurant-website
-description: Composes a simple single-page restaurant website with Google Map, menu links, and Shamrock Cakes branding. Use when the user wants a landing page, restaurant site, or one-page website for Shamrock Cakes.
+description: Composes a simple single-page restaurant website with Google Map, menu links, and branding. Use when the user wants a landing page, restaurant site, or one-page website.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: website
 ---
 
-# Shamrock Cakes Restaurant Website
+# Restaurant Website
 
 ## Overview
 
-Creates a single-page HTML website for Shamrock Cakes with: header/logo, hero section, menu links, embedded Google Map, and footer. All styling follows the brand style guide.
+Creates a single-page HTML website with: header/logo, hero section, menu links, embedded Google Map, and footer. Apply branding from [brand-guidelines](../brand-guidelines/SKILL.md).
 
 ## When to Use
 
 - User asks for a restaurant website, landing page, or one-page site
 - User wants a simple website with map and menu links
-- User needs a web presence for Shamrock Cakes
+- User needs a web presence for a restaurant or business
 
-## Branding (from brand-style-guide)
+## Branding (from brand-guidelines)
 
-**Always apply** [brand-style-guide](.cursor/skills/brand-style-guide/SKILL.md) before composing:
+**Always apply** [brand-guidelines](../brand-guidelines/SKILL.md) when composing:
 
-- **Colors**: Emerald `#145637`, Gold `#C79C2F`, White `#FFFFFF`
+- **Colors**: Primary and accent from `assets/brand.json` (default: #145637, #C79C2F)
 - **Typography**: Playfair Display (headings), Lora (body) — from Google Fonts
-- **Logo**: Horizontal lockup `assets/shamrock-cakes-logo-horizontal.jpg` for header
+- **Logo**: `assets/logo-horizontal.jpg` for header
 
 ## Page Structure
 
 Single HTML file with these sections in order:
 
 1. **Header** — Logo, nav (optional: Home, Menu, Contact)
-2. **Hero** — Restaurant name, tagline, brief intro
+2. **Hero** — Business name, tagline, brief intro
 3. **Menu Links** — Links to menu HTML files
 4. **Map** — Embedded Google Map
 5. **Footer** — Address, hours (if known), copyright
@@ -65,14 +70,14 @@ Example:
 </div>
 ```
 
-**Placeholder**: If address is unknown, use a comment and `<!-- TODO: Add Google Maps embed URL -->` so the user can fill it in.
+**Placeholder**: If address is unknown, use `<!-- TODO: Add Google Maps embed URL -->` so the user can fill it in.
 
 ## Layout Guidelines
 
 - **Responsive**: Use `max-width`, `width: 100%`, and `@media` for mobile
 - **Single page**: All content in one scroll; no separate pages
 - **Map**: Full-width or contained in a max-width wrapper; height ~300–450px
-- **Menu links**: Buttons or cards styled with Emerald/Gold; clear call-to-action
+- **Menu links**: Buttons or cards styled with primary/accent colors; clear call-to-action
 
 ## Output
 
@@ -88,4 +93,5 @@ Example:
 
 ## Cross-Reference
 
-- To update the site when adding menus or content: [update-website](.cursor/skills/update-website/SKILL.md)
+- Brand config: [brand-guidelines](../brand-guidelines/SKILL.md)
+- To update the site when adding menus or content: [update-website](../update-website/SKILL.md)

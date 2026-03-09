@@ -1,0 +1,11 @@
+{
+  "businessName": "Shamrock Cakes",
+  "primaryColor": "#145637",
+  "accentColor": "#C79C2F",
+  "logoHorizontal": "assets/shamrock-cakes-logo-horizontal.jpg",
+  "logoPrimary": "assets/shamrock-cakes-logo-1080x1080.jpg",
+  "logoSingleColor": "assets/shamrock-cakes-logo-single-color.jpg",
+  "headingFont": "Playfair Display",
+  "bodyFont": "Lora",
+  "tagline": "Thank you for your order"
+}

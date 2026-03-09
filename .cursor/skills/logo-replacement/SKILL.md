@@ -1,17 +1,22 @@
 ---
 name: logo-replacement
-description: Replaces AI-generated or restyled logos in images with the official Shamrock Cakes horizontal logo. Identifies the logo region, erases it, and overlays the unmodified brand logo.
+description: Replaces AI-generated or restyled logos in images with the official brand logo. Identifies the logo region, erases it, and overlays the unmodified brand logo.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: image-editing
 ---
 
 # Logo Replacement
 
 ## Overview
 
-When AI-generated images (e.g., promos, marketing graphics) include a restyled or approximated logo instead of the official brand logo, this skill replaces it with the exact horizontal lockup from `assets/shamrock-cakes-logo-horizontal.jpg`.
+When AI-generated images (e.g., promos, marketing graphics) include a restyled or approximated logo instead of the official brand logo, this skill replaces it with the exact logo from `assets/logo-horizontal.jpg` (or path in brand config).
 
 ## When to Use
 
-- User has an image with an AI-generated or restyled Shamrock Cakes logo that should use the official logo instead
+- User has an image with an AI-generated or restyled logo that should use the official logo instead
 - Promotional graphics, social images, or marketing materials need the exact brand logo overlaid
 - After generating images with [generate-images](../generate-images/SKILL.md), when the logo was approximated rather than used directly
 
@@ -34,7 +39,7 @@ node .cursor/skills/logo-replacement/scripts/replace-logo.js <image-path> [optio
 
 | Option | Description |
 |--------|-------------|
-| `--logo <path>` | Path to logo file (default: `assets/shamrock-cakes-logo-horizontal.jpg`) |
+| `--logo <path>` | Path to logo file (default: `assets/logo-horizontal.jpg`) |
 | `--output <path>` | Output path (default: overwrites input, with original in backup/) |
 | `--backup-dir <path>` | Backup directory (default: `backup/`) |
 | `--bbox <left>,<top>,<width>,<height>` | Manual bounding box (pixels) to skip AI detection |
@@ -43,8 +48,8 @@ node .cursor/skills/logo-replacement/scripts/replace-logo.js <image-path> [optio
 
 **Examples**:
 ```bash
-node .cursor/skills/logo-replacement/scripts/replace-logo.js gen-images/easter-promo.jpg
-node .cursor/skills/logo-replacement/scripts/replace-logo.js dist/images/easter-menu-2026.jpg --output dist/images/easter-menu-2026.jpg
+node .cursor/skills/logo-replacement/scripts/replace-logo.js gen-images/promo.jpg
+node .cursor/skills/logo-replacement/scripts/replace-logo.js dist/images/menu-2026.jpg --output dist/images/menu-2026.jpg
 # Manual bounding box (left, top, width, height in pixels):
 node .cursor/skills/logo-replacement/scripts/replace-logo.js promo.jpg --bbox 0,0,280,80
 ```
@@ -65,5 +70,5 @@ node .cursor/skills/logo-replacement/scripts/replace-logo.js promo.jpg --bbox 0,
 ## Cross-Reference
 
 - Background removal: [background-removal](../background-removal/SKILL.md) — used for transparent logos (skill checks for sibling)
-- Brand logo assets: [brand-style-guide](../brand-style-guide/SKILL.md)
+- Brand assets: [brand-guidelines](../brand-guidelines/SKILL.md)
 - Image generation: [generate-images](../generate-images/SKILL.md)

@@ -1,6 +1,11 @@
 ---
 name: background-removal
 description: Removes image backgrounds by detecting the background color and creating smooth, blended transparency. Produces soft edges without rough halos. Use for logos, product shots, or any image on a solid or near-solid background.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: image-editing
 ---
 
 # Background Removal

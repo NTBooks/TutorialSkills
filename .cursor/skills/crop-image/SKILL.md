@@ -1,6 +1,11 @@
 ---
 name: crop-image
 description: Crops and trims images using sharp - no LLM, fast and cheap. Use when the user wants to remove borders, trim whitespace, or extract a region from an image.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: image-editing
 ---
 
 # Crop Images with Sharp

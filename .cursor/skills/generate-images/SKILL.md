@@ -1,6 +1,11 @@
 ---
 name: generate-images
 description: Generates and edits images using Gemini Nano Banana Pro (gemini-3-pro-image-preview). Use when the user wants to create, generate, produce, or modify images from descriptions, brand assets, marketing visuals, or any image generation/editing request.
+license: MIT
+metadata:
+  author: TutorialGuy
+  version: "0.0.1"
+  tags: image-editing
 ---
 
 # Generate and Edit Images with Gemini Nano Banana Pro
