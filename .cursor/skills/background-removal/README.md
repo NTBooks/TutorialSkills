@@ -22,3 +22,7 @@ node .cursor/skills/background-removal/scripts/remove-background.js <input> [out
 ```
 
 Output: PNG with alpha channel. Default: `<input>-no-bg.png`
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

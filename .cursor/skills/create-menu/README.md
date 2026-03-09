@@ -21,3 +21,7 @@ Use when the user wants a daily menu, price list, or printable menu. The agent a
 node .cursor/skills/create-menu/scripts/create-menu.js [output-path]
 node .cursor/skills/create-menu/scripts/create-menu.js --menu menu.json output.html
 ```
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

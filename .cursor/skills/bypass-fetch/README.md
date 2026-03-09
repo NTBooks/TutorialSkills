@@ -60,5 +60,9 @@ if (result.ok) {
 | `options.bodyOnly` | `boolean` | `false` | (Puppeteer) return `document.body.innerText` instead of full HTML |
 | `options.noCache` | `boolean` | `false` | Skip cache entirely — no read and no write |
 
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>
+
 ## License
 MIT (see `license.txt`)

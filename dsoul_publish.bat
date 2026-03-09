@@ -9,6 +9,7 @@ REM 4. Run from project root: dsoul_publish.bat
 REM 5. After each successful freeze, the script records the bundle in .publish-history/<shortcode>/ for duplicate detection on future runs.
 REM 6. Skills in ALREADY_PUBLISHED are skipped (no package/freeze) so we don't re-publish. Remove a shortcode from this list when you want to re-publish that skill.
 REM 7. Each skill is frozen with its own version (default VERSION below; override per shortcode in the loop).
+REM 8. If .publish-history/<shortcode>/ has a previous zip, dsoul hash cidv0 is used to get its CID and --supercede is passed so the new freeze links to the previous version.
 REM
 REM All skills: bypass-fetch, background-removal, brand-guidelines, create-menu, crop-image,
 REM   generate-images, logo-replacement, update-website, restaurant-website
@@ -21,6 +22,7 @@ set "VERSION=1.0.0"
 set "SKILLS_ROOT=.cursor\skills"
 set "PUBLISH_HISTORY=.publish-history"
 set "RECORD_HISTORY_SCRIPT=.cursor\skills\DSOUL_SKILL_dsoul-publish\scripts\record-publish-history.js"
+set "GET_PREVIOUS_CID_SCRIPT=.cursor\skills\DSOUL_SKILL_dsoul-publish\scripts\get-previous-cid.js"
 
 REM Skip these shortcodes (already published before .publish-history existed). Remove one to re-publish it.
 set "ALREADY_PUBLISHED=background-removal brand-guidelines create-menu crop-image generate-images logo-replacement update-website restaurant-website"
@@ -98,8 +100,17 @@ for %%S in (%SKILLS%) do (
     set "VER=%VERSION%"
     if "%%S"=="bypass-fetch" set "VER=0.1.0"
     
-    echo Freezing %%S @ !VER! with tags=!TAGS!...
-    call dsoul freeze "!ZIP_PATH!" --shortname=%%S --version=!VER! --tags=!TAGS!
+    REM If we have a previous publish for this skill, get its CID via dsoul hash for --supercede
+    set "PREV_CID="
+    for /f "usebackq delims=" %%C in (`node "%GET_PREVIOUS_CID_SCRIPT%" %%S 2^>nul`) do set "PREV_CID=%%C"
+    
+    if defined PREV_CID (
+      echo Freezing %%S @ !VER! with tags=!TAGS! ^(supercedes !PREV_CID:~0,12!...^)
+      call dsoul freeze "!ZIP_PATH!" --shortname=%%S --version=!VER! --tags=!TAGS! --supercede=!PREV_CID!
+    ) else (
+      echo Freezing %%S @ !VER! with tags=!TAGS!...
+      call dsoul freeze "!ZIP_PATH!" --shortname=%%S --version=!VER! --tags=!TAGS!
+    )
     
     if errorlevel 1 (
       echo ERROR: dsoul freeze failed for %%S

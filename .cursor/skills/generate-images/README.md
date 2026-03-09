@@ -21,3 +21,7 @@ Use when the user wants to create, generate, or modify images. For branded conte
 - **edit-image.js** — Image-to-image: `node .../edit-image.js <image-path> "Edit instructions"`
 
 Output saved to `gen-images/` with timestamped filenames.
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

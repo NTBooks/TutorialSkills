@@ -16,3 +16,7 @@ Use when adding a new menu, updating site content, changing address/phone, or re
 2. Copy to `dist/` with correct paths
 3. Update sitemap and menu links
 4. Verify all links and images work
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

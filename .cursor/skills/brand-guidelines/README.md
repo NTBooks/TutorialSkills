@@ -23,3 +23,7 @@ Use when creating or designing any branded content. The agent will apply colors,
 
 - **create-style-guide.js** — Generates a visual brand style guide image
 - **sample-logo-colors.js** — Extracts hex/RGB colors from a logo for brand config
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

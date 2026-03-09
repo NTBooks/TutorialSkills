@@ -19,3 +19,7 @@ Use when the user wants a landing page, restaurant site, or one-page website. Th
 ## Output
 
 Saves `index.html` to project root or `website/` folder. Menus are linked from `menus/` directory.
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>

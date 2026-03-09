@@ -21,3 +21,7 @@ Use when promotional or marketing images have an approximated logo that should b
 ```bash
 node .cursor/skills/logo-replacement/scripts/replace-logo.js <image-path> [--logo path] [--output path] [--bbox left,top,width,height]
 ```
+
+## Source
+
+GitHub code for these skills can be browsed at: <https://github.com/NTBooks/TutorialSkills/tree/generic-skills/.cursor/skills>
