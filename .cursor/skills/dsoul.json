@@ -1,17 +1,17 @@
 {
   "skills": [
     {
-      "cid": "QmTQdunBAw3UcQ4RWbxJ1espe2CkuxHhF1zk73JwZD5tvD",
-      "shortname": "nick@dsoul-publish:0.0.1",
-      "num": 234,
-      "src": "https://dsoul.org/diamond_file/qmtqdunbaw3ucq4rwbxj1espe2ckuxhhf1zk73jwzd5tvd/",
+      "cid": "QmbaRH8aTN51smgUXRiPRKEPW6JgJHs3UCqt6RdfYtNXKt",
+      "shortname": "nick@dsoul-cli:0.2.3",
+      "num": 296,
+      "src": "https://dsoul.org/diamond_file/qmbarh8atn51smguxriprkepw6jgjhs3ucqt6rdfytnxkt/",
       "hostname": "dsoul.org"
     },
     {
-      "cid": "QmPizFnkFRXDAg6qAhCNhM9SKx2kDUfpnQpgd33kZgDfnJ",
-      "shortname": "nick@dsoul-cli:0.2.0",
-      "num": 277,
-      "src": "https://dsoul.org/diamond_file/qmpizfnkfrxdag6qahcnhm9skx2kdufpnqpgd33kzgdfnj/",
+      "cid": "QmaQXcQexKEjCjXFzjeHyZ91n9ohBii3ELDTDrUA6Wr6St",
+      "shortname": "nick@dsoul-publish:0.0.7",
+      "num": 302,
+      "src": "https://dsoul.org/diamond_file/qmaqxcqexkejcjxfzjehyz91n9ohbii3eldtdrua6wr6st/",
       "hostname": "dsoul.org"
     }
   ]

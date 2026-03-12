@@ -1,0 +1,18 @@
+
+[1m[36mFreezing [1m[37mweb-design.zip[0m[0m
+  [90m•[0m [90mpath:[0m C:\Code\TutorialSkills\.cursor\skills\web-design.zip
+[36m→[0m [1mValidating zip structure[0m
+[32m✓[0m Zip structure valid
+[36m→[0m [1mUploading to DSOUL[0m
+  [90m•[0m [90mendpoint:[0m [4m[36mhttps://dsoul.org/wp-json/diamond-soul/v1/freeze[0m
+  [90m•[0m [90muser:[0m [1m[37mTutorialGuy[0m
+  [90m•[0m [90mtitle:[0m web-design
+  [90m•[0m [90mshortname:[0m web-design
+  [90m•[0m [90mtags:[0m website,web-design
+  [90m•[0m [90mversion:[0m 0.0.1
+  [90m•[0m [90msize:[0m 5.8 KB
+[32m✓[0m Frozen successfully
+  [90m•[0m [90mCID:[0m [36mQmc7EGCUkDzCfgvFbgc34ENSPG67cpRiDYaQ28DTcsc5gY[0m
+  [90m•[0m [90mURL:[0m [4m[36mhttps://dsoul.org/diamond_file/qmc7egcukdzcfgvfbgc34enspg67cpridyaq28dtcsc5gy/[0m
+[90mDone in 4.6s[0m
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
