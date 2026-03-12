@@ -4,8 +4,6 @@ REM Run from project root. Set DSOUL_USER and DSOUL_TOKEN (or DSOUL_APPLICATION_
 
 setlocal EnableDelayedExpansion
 
-set "DSOUL_USER=TutorialGuy"
-set "DSOUL_TOKEN=Gh0F5wUjXuOBkgWeA7BswpmZ"
 set "SKILL_NAME=web-design"
 set "VERSION=0.0.1"
 set "SKILLS_ROOT=.cursor\skills"

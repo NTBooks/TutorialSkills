@@ -16,8 +16,6 @@ REM   generate-images, logo-replacement, update-website, restaurant-website
 
 setlocal EnableDelayedExpansion
 
-set "DSOUL_USER=TutorialGuy"
-set "DSOUL_TOKEN=Gh0F5wUjXuOBkgWeA7BswpmZ"
 set "VERSION=1.0.0"
 set "SKILLS_ROOT=.cursor\skills"
 set "PUBLISH_HISTORY=.publish-history"

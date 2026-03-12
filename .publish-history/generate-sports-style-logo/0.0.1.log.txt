@@ -1,0 +1,18 @@
+
+[1m[36mFreezing [1m[37mgenerate-sports-style-logo.zip[0m[0m
+  [90m•[0m [90mpath:[0m C:\Code\TutorialSkills\.cursor\skills\generate-sports-style-logo.zip
+[36m→[0m [1mValidating zip structure[0m
+[32m✓[0m Zip structure valid
+[36m→[0m [1mUploading to DSOUL[0m
+  [90m•[0m [90mendpoint:[0m [4m[36mhttps://dsoul.org/wp-json/diamond-soul/v1/freeze[0m
+  [90m•[0m [90muser:[0m [1m[37mTutorialGuy[0m
+  [90m•[0m [90mtitle:[0m generate-sports-style-logo
+  [90m•[0m [90mshortname:[0m generate-sports-style-logo
+  [90m•[0m [90mtags:[0m logo,branding,image-editing,sports-style
+  [90m•[0m [90mversion:[0m 0.0.1
+  [90m•[0m [90msize:[0m 3.7 KB
+[32m✓[0m Frozen successfully
+  [90m•[0m [90mCID:[0m [36mQmNPHRMHPXpYGKidaK8GhDCbaAUfFy9gjKoATKkdebvsFc[0m
+  [90m•[0m [90mURL:[0m [4m[36mhttps://dsoul.org/diamond_file/qmnphrmhpxpygkidak8ghdcbaauffy9gjkoatkkdebvsfc/[0m
+[90mDone in 3.8s[0m
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
